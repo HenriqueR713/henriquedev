@@ -116,93 +116,52 @@ body {
     font-family: 'Poppins', sans-serif;
 }
 
-/* ─── CABEÇALHO ───
-   Layout sempre em row (foto ao lado do texto). Em telas menores,
-   o conjunto encolhe proporcionalmente em vez de empilhar. */
+/* ─── INÍCIO (CABEÇALHO) ───
+   Novo layout: bloco de texto à esquerda (ocupa o espaço livre) e foto
+   em retângulo arredondado à direita. Continua sempre em row, inclusive
+   no celular — só encolhe proporcionalmente. */
 
 .cabecalho {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 5rem 2rem 2rem;
+    padding: 6rem 2rem 3rem;
 }
 
 .cabecalho-inner {
     display: flex;
     flex-direction: row;
     align-items: center;
+    justify-content: space-between;
     gap: 4rem;
-    max-width: 900px;
+    max-width: 1100px;
     width: 100%;
 }
 
-.foto-wrapper {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: default;
-}
-
-.foto-perfil {
-    width: 320px;
-    height: 320px;
-    border-radius: 50%;
-    border: 3px solid var(--primaria);
-    object-fit: cover;
-    position: relative;
-    z-index: 2;
-    cursor: default;
-    transition: border-color 0.4s ease, transform 0.25s ease;
-    margin-right: auto;
-    will-change: transform;
-}
-
-.foto-container {
-    position: relative;
-    width: 360px;
-    height: 360px;
-    flex-shrink: 0;
-}
-
-.dot-hero {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #ffffff;
-    flex-shrink: 0;
-}
-
-.foto-perfil:hover {
-    border-color: rgba(231, 34, 34, 0.8);
-    transform: scale(1.03);
-}
-
-/* ─── TEXTO DO HERO ─── */
+/* ── Texto (esquerda) ── */
 
 .cabecalho-texto {
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
+    align-items: flex-start;
+    gap: 0.9rem;
+    flex: 1 1 auto;
     min-width: 0;
 }
 
 .hero-label {
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    color: var(--secundaria);
-    text-transform: uppercase;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: #b89494;
 }
 
 h1 {
-    font-size: 3rem;
+    font-size: clamp(2.4rem, 5.4vw, 4.5rem);
     color: var(--claro);
     font-weight: 800;
-    line-height: 1.1;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
 }
 
 h1 span {
@@ -212,29 +171,19 @@ h1 span {
 }
 
 .cabecalho-sub-titulo {
-    font-size: 1.1rem;
+    font-size: clamp(1.15rem, 2.2vw, 1.75rem);
     color: var(--primaria);
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .hero-frase-bloco {
-    margin: 0.6rem 0 0.2rem;
-    padding: 0.85rem 1.1rem;
-    background: rgba(229, 70, 70, 0.06);
-    border: 1px solid rgba(229, 70, 70, 0.18);
-    border-left: 3px solid var(--primaria);
-    border-radius: 0 12px 12px 0;
-    display: flex;
-    align-items: flex-start;
-    gap: 0.4rem;
-    position: relative;
+    margin: 0.4rem 0 0;
 }
 
 .hero-frase-texto {
-    font-size: 0.85rem;
-    line-height: 1.7;
+    font-size: 1rem;
+    line-height: 1.65;
     color: #b89494;
-    font-style: italic;
 }
 
 .cabecalho-frase {
@@ -260,18 +209,18 @@ h1 span {
 
 .hero-btns {
     display: flex;
-    gap: 0.75rem;
-    margin-top: 0.6rem;
+    gap: 0.9rem;
+    margin-top: 0.8rem;
     flex-wrap: wrap;
 }
 
 .btn-hero {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 0.6rem 1.3rem;
-    border-radius: 10px;
-    font-size: 0.82rem;
+    gap: 8px;
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
@@ -303,7 +252,51 @@ h1 span {
     transform: translateY(-2px);
 }
 
-.btn-hero i { font-size: 1rem; }
+.btn-hero i { font-size: 1.05rem; }
+
+/* ── Foto (direita) ── */
+
+.foto-container {
+    position: relative;
+    width: 38%;
+    max-width: 420px;
+    aspect-ratio: 6 / 7;
+    flex-shrink: 0;
+}
+
+.foto-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: default;
+}
+
+.foto-perfil {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 28px;
+    border: 3px solid var(--primaria);
+    object-fit: cover;
+    position: relative;
+    z-index: 2;
+    cursor: default;
+    transition: border-color 0.4s ease, transform 0.25s ease;
+    will-change: transform;
+}
+
+.dot-hero {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffffff;
+    flex-shrink: 0;
+}
+
+.foto-perfil:hover {
+    border-color: rgba(231, 34, 34, 0.8);
+    transform: scale(1.03);
+}
 
 /* ─── ANIMAÇÕES ─── */
 
@@ -1364,6 +1357,7 @@ h1 span {
 }
 
 #inicio .hero-anim--left  { transform: translateX(-28px); }
+#inicio .hero-anim--right { transform: translateX(28px); }
 #inicio .hero-anim--scale { transform: translateY(20px) scale(0.95); }
 
 #inicio .hero-anim.visible {
@@ -1394,7 +1388,7 @@ h1 span {
 
 /* ════════════════════════════════════════════════════════════
    RESPONSIVIDADE
-   Filosofia: NADA empilha. Hero (foto + texto), Sobre (esquerda +
+   Filosofia: NADA empilha. Hero (texto + foto), Sobre (esquerda +
    direita) e Contato (whatsapp + divisor + email) continuam sempre
    em row, em qualquer largura de tela — só encolhem proporcionalmente
    (fontes, paddings, gaps, tamanhos de imagem) usando clamp() e os
@@ -1405,7 +1399,10 @@ h1 span {
 /* ─── TELAS GRANDES (≥1440px) ─── */
 
 @media (min-width: 1440px) {
-    .cabecalho-inner,
+    .cabecalho-inner {
+        max-width: 1200px;
+    }
+
     .contato-grid {
         max-width: 1000px;
     }
@@ -1441,21 +1438,19 @@ h1 span {
     }
 
     .cabecalho-inner {
-        gap: 1.75rem;
+        gap: 2rem;
     }
 
     .foto-container {
-        width: 200px;
-        height: 200px;
-    }
-
-    .foto-perfil {
-        width: 184px;
-        height: 184px;
+        width: 36%;
     }
 
     h1 {
-        font-size: 1.9rem;
+        font-size: clamp(2rem, 6.4vw, 2.8rem);
+    }
+
+    .hero-label {
+        font-size: 1rem;
     }
 
     .hero-btns {
@@ -1510,10 +1505,10 @@ h1 span {
 }
 
 /* ─── CELULAR (≤600px) ───
-   Hero, Sobre e Contato continuam em row: a foto, as colunas do
-   "Sobre" e os dois cartões de contato ficam lado a lado, só que
-   bem menores. Os cards de projeto/certificado seguem em 2 colunas
-   fixas, como já estava. */
+   Hero, Sobre e Contato continuam em row: o texto e a foto do Início,
+   as colunas do "Sobre" e os dois cartões de contato ficam lado a lado,
+   só que bem menores. Os cards de projeto/certificado seguem em 2
+   colunas fixas, como já estava. */
 
 @media (max-width: 600px) {
     .navegacao {
@@ -1540,7 +1535,7 @@ h1 span {
         height: 24px;
     }
 
-    /* ── HERO: foto + texto lado a lado, em miniatura ── */
+    /* ── INÍCIO: texto à esquerda + foto à direita, em miniatura ── */
 
     .cabecalho {
         padding: 5.5rem 0.9rem 1.75rem;
@@ -1554,43 +1549,35 @@ h1 span {
         max-width: 100%;
     }
 
+    .cabecalho-texto {
+        gap: 0.32rem;
+    }
+
     .foto-container {
-        width: clamp(72px, 22vw, 92px);
-        height: clamp(72px, 22vw, 92px);
+        width: clamp(96px, 30vw, 130px);
         flex-shrink: 0;
     }
 
     .foto-perfil {
-        width: 100%;
-        height: 100%;
         border-width: 2px;
-        margin-right: 0;
-    }
-
-    .cabecalho-texto {
-        gap: 0.32rem;
-        flex: 1 1 auto;
-        min-width: 0;
+        border-radius: 14px;
     }
 
     .hero-label {
-        font-size: 0.58rem;
-        letter-spacing: 0.12em;
+        font-size: 0.66rem;
     }
 
     h1 {
-        font-size: clamp(1.05rem, 6vw, 1.35rem);
-        line-height: 1.15;
+        font-size: clamp(1.15rem, 6.4vw, 1.5rem);
+        line-height: 1.12;
     }
 
     .cabecalho-sub-titulo {
-        font-size: 0.68rem;
+        font-size: 0.72rem;
     }
 
     .hero-frase-bloco {
-        margin: 0.35rem 0 0.1rem;
-        padding: 0.45rem 0.55rem;
-        border-radius: 0 8px 8px 0;
+        margin: 0.2rem 0 0;
     }
 
     .hero-frase-texto {
@@ -1966,20 +1953,19 @@ h1 span {
     }
 
     .foto-container {
-        width: 64px;
-        height: 64px;
+        width: 84px;
     }
 
     h1 {
-        font-size: clamp(0.92rem, 5.6vw, 1.1rem);
+        font-size: clamp(1rem, 6vw, 1.2rem);
     }
 
     .hero-label {
-        font-size: 0.52rem;
+        font-size: 0.58rem;
     }
 
     .cabecalho-sub-titulo {
-        font-size: 0.6rem;
+        font-size: 0.62rem;
     }
 
     .hero-frase-texto {

@@ -26,37 +26,33 @@
         </ul>
     </nav>
 
+    <!-- ─── INÍCIO ───
+         Novo layout: textos e botões à esquerda, foto em retângulo
+         arredondado à direita. -->
     <main id="inicio" class="cabecalho">
         <div class="cabecalho-inner">
-            <div class="foto-container hero-anim hero-anim--left" style="transition-delay:0.1s">
-                <div class="foto-wrapper">
-                    <img src="imagens/Início/HenriqueRamos2_cut3.JPG"
-                         alt="Foto de Henrique Ramos em trajes formais"
-                         class="foto-perfil">
-                </div>
-            </div>
 
             <div class="cabecalho-texto">
-                <p class="hero-label hero-anim" style="transition-delay:0.2s">Olá, eu sou</p>
-                <h1 class="hero-anim" style="transition-delay:0.3s">Henrique Ramos</h1>
-                <p class="cabecalho-sub-titulo hero-anim" style="transition-delay:0.4s">Desenvolvedor Front-end</p>
+                <p class="hero-label hero-anim" style="transition-delay:0.1s">Olá, eu sou</p>
+                <h1 class="hero-anim" style="transition-delay:0.2s">Henrique Ramos</h1>
+                <p class="cabecalho-sub-titulo hero-anim" style="transition-delay:0.3s">Desenvolvedor Front-end</p>
 
-                <div class="hero-frase-bloco hero-anim" style="transition-delay:0.5s">
+                <div class="hero-frase-bloco hero-anim" style="transition-delay:0.4s">
                     <p class="hero-frase-texto" id="hero-frase-texto">
                         "Posso todas as coisas naquele que me fortalece." <br>— Filipenses 4:13
                     </p>
                 </div>
 
-                <p class="cabecalho-frase hero-anim" style="transition-delay:0.55s">
+                <p class="cabecalho-frase hero-anim" style="transition-delay:0.45s">
                     <span class="frase-typed" id="frase-typed"></span><span class="cursor-blink">|</span>
                 </p>
 
-                <div class="hero-btns hero-anim" style="transition-delay:0.65s">
+                <div class="hero-btns hero-anim" style="transition-delay:0.55s">
                     <a href="#projetos" class="btn-hero btn-hero--primary">
                         <i class="ti ti-layout-grid"></i>
                         Ver Projetos
                     </a>
-                    <a href="https://github.com/HenriqueR713" class="btn-hero btn-hero--primary" target="_blank">
+                    <a href="https://github.com/HenriqueR713" class="btn-hero btn-hero--outline" target="_blank" rel="noopener">
                         <i class="ti ti-brand-github"></i>
                         GitHub
                     </a>
@@ -66,6 +62,15 @@
                     </a>
                 </div>
             </div>
+
+            <div class="foto-container hero-anim hero-anim--right" style="transition-delay:0.2s">
+                <div class="foto-wrapper">
+                    <img src="imagens/Início/HenriqueRamos2_cut3.JPG"
+                         alt="Foto de Henrique Ramos em trajes formais"
+                         class="foto-perfil">
+                </div>
+            </div>
+
         </div>
     </main>
 
@@ -165,6 +170,8 @@
                         </div>
                     </div>
                 </div>
+
+                
 
                 <div class="card card-entry" onclick="openProject({
                     name: 'Dev Link - Rockseat',
