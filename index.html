@@ -27,9 +27,7 @@
         </ul>
     </nav>
 
-    <!-- ─── INÍCIO ───
-         Novo layout: textos e botões à esquerda, foto em retângulo
-         arredondado à direita. -->
+    <!-- ─── INÍCIO ─── -->
     <main id="inicio" class="cabecalho">
         <div class="cabecalho-inner">
 
@@ -136,20 +134,20 @@
             </div>
         </div>
 
-       <!-- PROJETOS -->
-<div class="tab-panel active" id="tab-projetos">
-    <div class="proj-grid" id="lista-projetos"></div>
-</div>
+        <!-- PROJETOS -->
+        <div class="tab-panel active" id="tab-projetos">
+            <div class="proj-grid" id="lista-projetos"></div>
+        </div>
 
-<!-- CERTIFICADOS -->
-<div class="tab-panel" id="tab-certificados">
-    <div class="cert-grid" id="lista-certificados"></div>
-</div>
+        <!-- CERTIFICADOS -->
+        <div class="tab-panel" id="tab-certificados">
+            <div class="cert-grid" id="lista-certificados"></div>
+        </div>
 
-<!-- HABILIDADES -->
-<div class="tab-panel" id="tab-habilidades">
-    <div class="skills-grid" id="lista-habilidades"></div>
-</div>
+        <!-- HABILIDADES -->
+        <div class="tab-panel" id="tab-habilidades">
+            <div class="skills-grid" id="lista-habilidades"></div>
+        </div>
 
     </section>
 
@@ -161,18 +159,20 @@
                 <i class="ti ti-x"></i>
             </button>
 
-            <div class="modal-left">
-                <div class="modal-img-wrap">
-                    <img class="modal-img" id="modal-img" alt="" />
-                    <div class="modal-img-placeholder" id="modal-img-placeholder">
-                        <i class="ti ti-photo-off"></i>
-                    </div>
+            <div class="modal-img-wrap">
+                <img class="modal-img" id="modal-img" alt="" />
+                <div class="modal-img-placeholder" id="modal-img-placeholder">
+                    <i class="ti ti-photo-off"></i>
                 </div>
-                <div class="modal-actions" id="modal-actions"></div>
+                <div class="modal-img-fade"></div>
             </div>
 
-            <div class="modal-right">
-                <span class="modal-eyebrow">PROJETO</span>
+            <div class="modal-content">
+                <div class="modal-meta">
+                    <span class="modal-eyebrow" id="modal-cat">PROJETO</span>
+                    <span class="modal-date" id="modal-date"></span>
+                </div>
+
                 <h3 class="modal-title" id="modal-title"></h3>
                 <p class="modal-desc" id="modal-desc"></p>
 
@@ -180,6 +180,8 @@
                     <p class="modal-techs-label">TECNOLOGIAS UTILIZADAS</p>
                     <div class="modal-techs" id="modal-techs"></div>
                 </div>
+
+                <div class="modal-actions" id="modal-actions"></div>
             </div>
 
         </div>

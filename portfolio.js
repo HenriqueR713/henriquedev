@@ -10,23 +10,16 @@
         return e;
     };
 
-    function botaoLink(href, cls, icone, texto) {
-        const a = h('a', cls);
-        a.href = href;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.appendChild(h('i', 'ti ' + icone));
-        a.appendChild(document.createTextNode(' ' + texto));
-        a.addEventListener('click', e => e.stopPropagation());
-        return a;
-    }
-
-    /* ── PROJETOS ── */
+    /* ── PROJETOS ──
+       Ordem do card: categoria/data → nome → frase-resumo → habilidades.
+       Os links (demo / GitHub) aparecem só no modal. */
     const listaP = document.getElementById('lista-projetos');
     PROJETOS.forEach(p => {
         const card = h('article', 'proj-card card-entry');
         card.addEventListener('click', () => openProject({
             name: p.nome,
+            categoria: p.categoria,
+            data: p.data,
             img: p.imagemModal || p.imagem,
             description: p.descricao,
             techs: p.techs,
@@ -58,11 +51,12 @@
         const tags = h('div', 'proj-tags');
         (p.techs || []).forEach(t => tags.appendChild(h('span', 'tag', t)));
 
-        const acoes = h('div', 'proj-actions');
-        if (p.demo) acoes.appendChild(botaoLink(p.demo, 'modal-link-btn modal-link-btn--primary', 'ti-external-link', 'Demo ao vivo'));
-        if (p.repo) acoes.appendChild(botaoLink(p.repo, 'modal-link-btn', 'ti-brand-github', 'GitHub'));
-
-        body.append(meta, h('h3', 'proj-titulo', p.nome), h('p', 'proj-desc', p.resumo || p.descricao), tags, acoes);
+        body.append(
+            meta,
+            h('h3', 'proj-titulo', p.nome),
+            h('p', 'proj-desc', p.resumo || p.descricao),
+            tags
+        );
         card.append(wrap, body);
         listaP.appendChild(card);
     });

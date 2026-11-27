@@ -1,6 +1,4 @@
-/* ─── NAVBAR BLOB ───
-   Mesmo padrão do pillIndicator do portfólio: o blob muda ao clicar em um
-   link e acompanha a seção ativa durante o scroll — não segue o mouse. */
+/* ─── NAVBAR BLOB ─── */
 
 (function () {
     const PAD_X = 20;
@@ -78,7 +76,6 @@
     function init() {
         blob.style.transition = 'none';
         moveBlobTo(getActive());
-        // força reflow antes de restaurar a transição
         void blob.offsetWidth;
         blob.style.transition = '';
     }
@@ -86,7 +83,6 @@
     window.addEventListener('load', () => {
         init();
         updateActiveByScroll();
-        // recalcula após fontes/ícones do CDN carregarem e mudarem larguras
         setTimeout(init, 300);
         setTimeout(init, 1000);
     });
@@ -96,9 +92,7 @@
     });
 })();
 
-/* ─── PORTFÓLIO — PILL NAV ───
-   Trocado left/width por transform translateX + width, mantendo a
-   transição suave já definida em CSS. */
+/* ─── PORTFÓLIO — PILL NAV ─── */
 
 (function () {
     const pillNav   = document.getElementById('pillNav');
@@ -170,8 +164,18 @@ function openProject(data) {
         placeholder.style.display = 'flex';
     }
 
+    document.getElementById('modal-cat').textContent   = (data.categoria || 'Projeto').toUpperCase();
     document.getElementById('modal-title').textContent = data.name        || '';
     document.getElementById('modal-desc').textContent  = data.description || '';
+
+    const dateEl = document.getElementById('modal-date');
+    dateEl.innerHTML = '';
+    if (data.data) {
+        const i = document.createElement('i');
+        i.className = 'ti ti-calendar';
+        dateEl.appendChild(i);
+        dateEl.appendChild(document.createTextNode(' ' + data.data));
+    }
 
     const techsEl = document.getElementById('modal-techs');
     techsEl.innerHTML = '';
@@ -205,6 +209,9 @@ function openProject(data) {
             </a>`;
     }
 
+    actionsEl.style.display = (data.demo || data.repo) ? 'flex' : 'none';
+
+    document.getElementById('modal-box').scrollTop = 0;
     modalOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
 }
@@ -290,10 +297,6 @@ document.addEventListener('keydown', e => {
 
     loop();
 })();
-
-/* ─── EFEITO HOVER NA FOTO ───
-   O scale agora é feito via CSS (:hover), removido o JS redundante que
-   manipulava style.transform diretamente. */
 
 /* ─── SCROLL REVEAL ─── */
 
@@ -439,28 +442,17 @@ function sacudir(el) {
 
 (function () {
     const heroEls = document.querySelectorAll('#inicio .hero-anim');
-    let heroVisible = false;
-    let played = false;
 
     function showHero() {
         heroEls.forEach(el => {
             el.classList.remove('no-transition');
             el.classList.add('visible');
         });
-        heroVisible = true;
     }
 
     window.addEventListener('load', () => {
         requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                showHero();
-                played = true;
-            });
+            requestAnimationFrame(showHero);
         });
     });
-
-    // A re-execução da animação ao reentrar na seção foi removida:
-    // disparava reflow em cada elemento do hero a cada scroll de
-    // ida/volta na primeira seção. A animação de entrada agora ocorre
-    // apenas uma vez, no carregamento da página.
 })();
