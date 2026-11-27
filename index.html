@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="portfolio.css">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,150 +136,20 @@
             </div>
         </div>
 
-        <!-- PROJETOS -->
-        <div class="tab-panel active" id="tab-projetos">
-            <div class="cards-grid">
+       <!-- PROJETOS -->
+<div class="tab-panel active" id="tab-projetos">
+    <div class="proj-grid" id="lista-projetos"></div>
+</div>
 
-                <div class="card card-entry" onclick="openProject({
-                    name: 'Web site Kuro Neko Coffee',
-                    img: 'imagens/Projetos/KuroNeko_Y.JPG',
-                    description: 'Website criado para a Kuro Neko Coffee, com foco em apresentar a personalidade e identidade da marca. A página reúne informações como história do local, cardápio, produtos, parceiros e horários de atendimento, oferecendo aos clientes uma forma simples e atrativa de conhecer melhor a cafeteria.',
-                    techs: ['HTML', 'CSS', 'JavaScript','React', 'Next.js'],
-                    demo: 'https://kuro-neko-coffee.vercel.app/',
-                    repo: 'https://github.com/HenriqueR713/Reformulacao-do-site-Kuro-Neko-Coffee-e-Co.'
-                })">
-                    <div class="card-img-wrapper">
-                        <img class="card-img"
-                             src="imagens/Projetos/KuroNeko_N.JPG"
-                             alt="Imagem do website da loja Kuro Neko Coffee Co."
-                             loading="lazy">
-                    </div>
-                    <div class="card-footer">
-                        <span class="card-name">Web site Kuro Neko Coffee</span>
-                        <div class="card-meta">
-                            <div class="card-tags">
-                                
-                                <span class="tag">CSS</span>
-                             
-                                <span class="tag">REACT</span>
-                                <span class="tag">NEXT.JS</span>
-                            </div>
-                            <span class="card-date">
-                                <i class="ti ti-calendar"></i>
-                                05/2026
-                            </span>
-                        </div>
-                    </div>
-                </div>
+<!-- CERTIFICADOS -->
+<div class="tab-panel" id="tab-certificados">
+    <div class="cert-grid" id="lista-certificados"></div>
+</div>
 
-                
-
-                <div class="card card-entry" onclick="openProject({
-                    name: 'Dev Link - Rockseat',
-                    img: 'imagens/Projetos/DevLINK_Y.JPG',
-                    description: 'Aplicação desenvolvida durante um curso da **Rocketseat**, criando um **DevLink** personalizado para reunir links, redes sociais e informações profissionais em uma única página. O projeto busca oferecer uma apresentação mais organizada e moderna, funcionando como um cartão de visita digital.',
-                    techs: ['HTML', 'CSS', 'JavaScript'],
-                    demo: 'https://projeto-dev-link-rockseat.vercel.app/',
-                    repo: 'https://github.com/HenriqueR713/Projeto-DevLink-Rockseat'
-                })">
-                    <div class="card-img-wrapper">
-                        <img class="card-img"
-                             src="imagens/Projetos/DevLINK_N.JPG"
-                             alt="Imagem de um web site com botões e uma foto circular centralizada ao topo do site."
-                             loading="lazy">
-                    </div>
-                    <div class="card-footer">
-                        <span class="card-name">Dev Link - Rockseat</span>
-                        <div class="card-meta">
-                            <div class="card-tags">
-                                <span class="tag">HTML</span>
-                                <span class="tag">CSS</span>
-                                <span class="tag">JS</span>
-                            </div>
-                            <span class="card-date">
-                                <i class="ti ti-calendar"></i>
-                                04/2026
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card card-entry" onclick="openProject({
-                    name: 'Portifólio',
-                    img: 'imagens/Projetos/Portifolio_Y.JPG',
-                    description: 'Portfólio pessoal desenvolvido para apresentar meus projetos, habilidades e experiências na área de desenvolvimento web. O projeto busca unir uma interface moderna e responsiva com elementos de UI/UX, animações e uma navegação intuitiva, criando uma apresentação profissional da minha trajetória e conhecimentos técnicos.',
-                    techs: ['HTML', 'CSS', 'JavaScript'],
-                    demo: 'https://portif-lio-zeta-sable.vercel.app/',
-                    repo: 'https://github.com/HenriqueR713/Portif-lio'
-                })">
-                    <div class="card-img-wrapper">
-                        <img class="card-img"
-                             src="imagens/Projetos/Portifolio_N.JPG"
-                             alt="Portifólio"
-                             loading="lazy">
-                    </div>
-                    <div class="card-footer">
-                        <span class="card-name">Portifólio</span>
-                        <div class="card-meta">
-                            <div class="card-tags">
-                                <span class="tag">HTML</span>
-                                <span class="tag">CSS</span>
-                                <span class="tag">JS</span>
-                            </div>
-                            <span class="card-date">
-                                <i class="ti ti-calendar"></i>
-                                06/2026
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- CERTIFICADOS -->
-        <div class="tab-panel" id="tab-certificados">
-            <div class="cards-grid">
-                <div class="card card-entry" onclick="openCert({name:'HTML e CSS', img:'imagens/Certificados/COCACOLAJOVEM_Y.JPG'})">
-                    <div class="card-img-wrapper">
-                        <img class="card-img" src="imagens/Certificados/COCACOLAJOVEM_N.JPG" alt="Certificado HTML e CSS" loading="lazy">
-                    </div>
-                    <div class="card-footer">
-                        <span class="card-name">Coletivo Coca-Cola Jovem</span>
-                    </div>
-                </div>
-
-                <div class="card card-entry" onclick="openCert({name:'HTML e CSS', img:'imagens/Certificados/IFPE_Y.JPG'})">
-                    <div class="card-img-wrapper">
-                        <img class="card-img" src="imagens/Certificados/IFPE_N.JPG" alt="Certificado HTML e CSS" loading="lazy">
-                    </div>
-                    <div class="card-footer">
-                        <span class="card-name">Computação: Fundamentos</span>
-                    </div>
-                </div>
-
-                <div class="card card-entry" onclick="openCert({name:'HTML e CSS', img:'imagens/Certificados/ROCKSEAT_Y.JPG'})">
-                    <div class="card-img-wrapper">
-                        <img class="card-img" src="imagens/Certificados/ROCKSEAT_N.JPG" alt="Certificado HTML e CSS" loading="lazy">
-                    </div>
-                    <div class="card-footer">
-                        <span class="card-name">Especialização em Discover</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- HABILIDADES -->
-        <div class="tab-panel" id="tab-habilidades">
-            <div class="skills-grid">
-                <div class="skill-card card-entry"><i class="ti ti-brand-html5"></i><span>HTML5</span></div>
-                <div class="skill-card card-entry"><i class="ti ti-brand-css3"></i><span>CSS3</span></div>
-                <div class="skill-card card-entry"><i class="ti ti-brand-javascript"></i><span>JavaScript</span></div>
-                <div class="skill-card card-entry"><i class="ti ti-brand-git"></i><span>Git</span></div>
-                <div class="skill-card card-entry"><i class="ti ti-brand-react"></i><span>React</span></div>
-                <div class="skill-card card-entry"><i class="ti ti-brand-nextjs"></i><span>Next.js</span></div>
-            </div>
-        </div>
+<!-- HABILIDADES -->
+<div class="tab-panel" id="tab-habilidades">
+    <div class="skills-grid" id="lista-habilidades"></div>
+</div>
 
     </section>
 
@@ -385,5 +256,7 @@
     </section>
 
     <script src="script.js"></script>
+    <script src="dados.js"></script>
+    <script src="portfolio.js"></script>
 </body>
 </html>
