@@ -92,7 +92,9 @@
     });
 })();
 
-/* ─── PORTFÓLIO — PILL NAV ─── */
+/* ─── PORTFÓLIO — PILL NAV ───
+   Ao trocar de aba, os cards da nova aba entram sozinhos:
+   o observer dos cards (mais abaixo) percebe que eles ficaram visíveis. */
 
 (function () {
     const pillNav   = document.getElementById('pillNav');
@@ -115,17 +117,7 @@
             document.querySelectorAll('.tab-panel').forEach(p =>
                 p.classList.remove('active')
             );
-            const panel = document.getElementById('tab-' + btn.dataset.tab);
-            panel.classList.add('active');
-
-            requestAnimationFrame(() => {
-                panel.querySelectorAll('.reveal').forEach(el => {
-                    el.classList.add('visible');
-                });
-                panel.querySelectorAll('.card-entry').forEach(el => {
-                    ativarCardEntry(el);
-                });
-            });
+            document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
         });
     });
 
@@ -298,67 +290,47 @@ document.addEventListener('keydown', e => {
     loop();
 })();
 
-/* ─── SCROLL REVEAL ─── */
+/* ─── SCROLL REVEAL ───
+   Os elementos .reveal aparecem quando entram na tela e somem quando
+   saem, então a animação se repete tanto ao DESCER quanto ao SUBIR. */
 
 const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            revealObserver.unobserve(entry.target);
-        }
+        entry.target.classList.toggle('visible', entry.isIntersecting);
     });
-}, { rootMargin: '0px 0px -10% 0px' });
+}, { rootMargin: '0px 0px -8% 0px' });
 
-document.querySelectorAll('.reveal').forEach(el => {
-    if (!el.closest('.tab-panel')) {
-        revealObserver.observe(el);
-    }
-});
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-window.addEventListener('load', () => {
-    const activePanel = document.querySelector('.tab-panel.active');
-    if (activePanel) {
-        activePanel.querySelectorAll('.reveal').forEach(el => {
-            revealObserver.observe(el);
-        });
-    }
-});
-
-/* ─── CARD ENTRY ─── */
+/* ─── CARD ENTRY (projetos, certificados, habilidades) ─── */
 
 function ativarCardEntry(el) {
     if (el.classList.contains('entrada-feita')) return;
     el.classList.add('visible');
     el.addEventListener('transitionend', function handler(e) {
         if (e.propertyName === 'opacity' || e.propertyName === 'transform') {
-            el.classList.add('entrada-feita');
+            // só trava o estado final se o card ainda estiver visível
+            if (el.classList.contains('visible')) el.classList.add('entrada-feita');
             el.removeEventListener('transitionend', handler);
         }
     });
 }
 
+function resetarCardEntry(el) {
+    el.classList.remove('visible', 'entrada-feita');
+}
+
 const cardEntryObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            ativarCardEntry(entry.target);
-            cardEntryObserver.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) ativarCardEntry(entry.target);
+        else resetarCardEntry(entry.target);
     });
 }, { threshold: 0.05, rootMargin: '0px 0px -5% 0px' });
 
-document.querySelectorAll('.card-entry').forEach(el => {
-    if (!el.closest('.tab-panel')) {
-        cardEntryObserver.observe(el);
-    }
-});
-
+/* os cards são criados pelo portfolio.js, por isso observamos só no load.
+   Cards de abas escondidas entram sozinhos quando a aba é aberta. */
 window.addEventListener('load', () => {
-    const activePanel = document.querySelector('.tab-panel.active');
-    if (activePanel) {
-        activePanel.querySelectorAll('.card-entry').forEach(el => {
-            cardEntryObserver.observe(el);
-        });
-    }
+    document.querySelectorAll('.card-entry').forEach(el => cardEntryObserver.observe(el));
 });
 
 /* ─── CONTATO — UTILITÁRIO SHAKE ─── */
@@ -438,16 +410,25 @@ function sacudir(el) {
     });
 })();
 
-/* ─── HERO ANIMATION ─── */
+/* ─── HERO ANIMATION ───
+   Entra ao carregar a página e também sempre que você volta ao topo. */
 
 (function () {
     const heroEls = document.querySelectorAll('#inicio .hero-anim');
+
+    const heroObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            entry.target.classList.toggle('visible', entry.isIntersecting);
+        });
+    }, { threshold: 0.1 });
 
     function showHero() {
         heroEls.forEach(el => {
             el.classList.remove('no-transition');
             el.classList.add('visible');
         });
+        // só começa a observar depois da entrada inicial
+        heroEls.forEach(el => heroObserver.observe(el));
     }
 
     window.addEventListener('load', () => {

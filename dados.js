@@ -41,7 +41,20 @@ const PROJETOS = [
         techs: ['HTML', 'CSS', 'JavaScript'],
         demo: 'https://portif-lio-zeta-sable.vercel.app/',
         repo: 'https://github.com/HenriqueR713/Portif-lio'
+    },
+     {
+        nome: 'Portifólio Gameficado',
+        categoria: 'Software · Web',
+        data: '11/2026',
+        imagem: 'imagens/Projetos/portifolio-GBA_2.PNG',
+        imagemModal: 'imagens/Projetos/portifolio-GBA.PNG',
+        resumo: 'Portfólio gameficado com o objetivo de mostrar meus projetos e habilidades de maneira intuitiva e interativa.',
+        descricao: 'Portfólio desenvolvido durante uma atividade da matéria de UX/UI no SENAC, no qual antes era feito no figma e evolui com mais funcionalidades para o site, feito com imagens exportadas do figma e organizados no assets do repositorio original.',
+        techs: ['HTML', 'CSS', 'JavaScript', 'Figma'],
+        demo: 'https://henriquer713.github.io/portifolio-GBA/',
+        repo: 'https://github.com/HenriqueR713/portifolio-GBA'
     }
+    
 ];
 
 /* Certificados: só as informações aparecem no card.
@@ -80,6 +93,6 @@ const HABILIDADES = [
     { nome: 'CSS3',       icone: 'ti-brand-css3' },
     { nome: 'JavaScript', icone: 'ti-brand-javascript' },
     { nome: 'Git',        icone: 'ti-brand-git' },
-    { nome: 'React',      icone: 'ti-brand-react' },
-    { nome: 'Next.js',    icone: 'ti-brand-nextjs' }
+    { nome: 'Figma',    icone: 'ti-brand-figma' },
+    { nome: 'MySQL',    icone: 'ti-brand-mysql' }
 ];

@@ -11,6 +11,7 @@ html {
     scroll-behavior: smooth;
 }
 
+
 :root {
     --primaria: #CA2851;
     --secundaria: #FF6766;
@@ -19,6 +20,13 @@ html {
     --claro: #e2e8f0;
     --vidro: rgba(255, 255, 255, 0.1);
     --navegacao: rgba(15, 23, 42, 0.35);
+
+    /* HIERARQUIA DE TÍTULOS (só títulos; o resto do texto não muda)
+       h1  → nome no início
+       h2  → título de cada seção (Quem sou eu / Portfólio / Vamos conversar)
+       h3  → título de card, modal e subtítulo do início          */
+    --fs-h1: clamp(2.2rem, 4.2vw, 3.4rem);
+    --fs-h2: clamp(1.8rem, 3.2vw, 2.5rem);
 }
 
 body::before {
@@ -155,7 +163,7 @@ body {
 }
 
 h1 {
-    font-size: clamp(2.4rem, 5.4vw, 4.5rem);
+    font-size: var(--fs-h1);
     color: var(--claro);
     font-weight: 800;
     line-height: 1.05;
@@ -169,7 +177,7 @@ h1 span {
 }
 
 .cabecalho-sub-titulo {
-    font-size: clamp(1.15rem, 2.2vw, 1.75rem);
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
     color: var(--primaria);
     font-weight: 600;
 }
@@ -305,186 +313,174 @@ h1 span {
     to   { opacity: 1; transform: translateX(0); }
 }
 
-/* ─── SOBRE MIM ─── */
+/* ─── SOBRE MIM ───
+   Layout centralizado: label → título grande → pills → divisor →
+   parágrafo → "o que estou aprendendo". */
 
 .sobre {
-    padding: 6rem 2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.sobre-label {
-    font-size: 0.90rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    color: var(--secundaria);
-    text-transform: uppercase;
-}
-
-.sobre-titulo {
-    font-size: 2.2rem;
-    font-weight: 700;
-    color: var(--claro);
-    text-align: center;
-    margin-bottom: 3rem;
-}
-
-.sobre-grid {
-    display: flex;
-    flex-direction: row;
-    gap: 2rem;
-    max-width: 800px;
-    width: 100%;
-    align-items: start;
-}
-
-.sobre-esquerda {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    flex: 0 0 auto;
-    width: 33%;
-    min-width: 0;
-}
-
-.status-badge {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 6rem 2rem 4rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    background: rgba(229, 70, 70, 0.12);
-    border: 1px solid rgba(229, 70, 70, 0.3);
-    border-radius: 999px;
-    padding: 0.35rem 0.9rem;
-    font-size: 0.72rem;
-    color: #f88181;
-    width: fit-content;
-    margin: 0 auto;
-    cursor: default;
-    transition: background 0.25s, border-color 0.25s, transform 0.2s;
-    will-change: transform;
 }
 
-.status-badge:hover {
-    background: rgba(229, 70, 70, 0.22);
-    border-color: rgba(229, 70, 70, 0.55);
-    transform: scale(1.04);
+/* espelho do hero: espaço livre à esquerda, texto saindo pela direita */
+.sobre-grid {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+    max-width: 1100px;
+    width: 100%;
 }
 
-.dot-status {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #ffffff;
+/* coluna esquerda: livre para conteúdo futuro (mesmo tamanho da foto do hero) */
+.sobre-esquerda {
+    position: relative;
+    width: 36%;
+    max-width: 400px;
+    aspect-ratio: 1 / 1;
     flex-shrink: 0;
+}
+
+.sobre-esquerda:empty { display: none; }
+
+/* coluna direita: todas as informações (centralizadas) */
+.sobre-direita {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.sobre-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--secundaria);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.sobre-titulo {
+    font-size: var(--fs-h2);
+    font-weight: 800;
+    color: #f4f4f8;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+}
+
+.sobre-titulo span {
+    background: linear-gradient(135deg, #ffe3e3 0%, var(--secundaria) 60%, #ff5a5f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .info-pills {
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+    max-width: 820px;
+    margin-bottom: 2.4rem;
 }
 
+.status-badge,
 .pill {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 9px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    padding: 0.48rem 0.8rem;
-    font-size: 0.78rem;
-    color: #b89494;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ece2e2;
     cursor: default;
-    transition: background 0.22s, border-color 0.22s, color 0.22s, transform 0.18s;
+    transition: background 0.22s, border-color 0.22s, color 0.22s, transform 0.2s;
 }
 
+.status-badge:hover,
 .pill:hover {
     background: rgba(229, 70, 70, 0.1);
-    border-color: rgba(229, 70, 70, 0.3);
-    color: #fec7c7;
-    transform: translateX(5px);
+    border-color: rgba(229, 70, 70, 0.4);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.dot-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--secundaria);
+    box-shadow: 0 0 0 4px rgba(255, 103, 102, 0.18);
+    flex-shrink: 0;
 }
 
 .pill-icon {
-    font-size: 15px;
+    font-size: 1.05rem;
     color: var(--secundaria);
     transition: transform 0.2s;
 }
 
 .pill:hover .pill-icon { transform: scale(1.2); }
 
-.sobre-direita {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-    flex: 1 1 auto;
-    min-width: 0;
+.sobre-divisor {
+    width: 90px;
+    height: 2px;
+    margin-bottom: 2.4rem;
+    background: linear-gradient(90deg, transparent, var(--secundaria), transparent);
 }
-
-.sobre-card {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 16px;
-    padding: 1.4rem 1.6rem;
-    position: relative;
-    overflow: hidden;
-    cursor: default;
-    transition: background 0.28s, border-color 0.28s, transform 0.22s;
-    will-change: transform;
-}
-
-.sobre-card:hover {
-    background: rgba(255, 255, 255, 0.07);
-    border-color: rgba(229, 70, 70, 0.35);
-    transform: translateY(-2px);
-}
-
-.sobre-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 3px;
-    height: 100%;
-    background: linear-gradient(180deg, var(--secundaria), var(--primaria));
-    border-radius: 3px 0 0 3px;
-    transition: width 0.25s;
-}
-
-.sobre-card:hover::before { width: 4px; }
 
 .sobre-paragrafo {
-    font-size: 0.9rem;
-    line-height: 1.8;
-    color: #b89494;
-    position: relative;
-    z-index: 1;
+    max-width: 760px;
+    font-size: 1rem;
+    line-height: 1.85;
+    color: #d8cccc;
+    margin-bottom: 2.8rem;
 }
 
-.destaque { color: #f88181; font-weight: 500; }
+.destaque { color: var(--secundaria); font-weight: 700; }
+.destaque-forte { color: #fff; font-weight: 700; }
 
-.skills-wrap { display: flex; flex-direction: column; gap: 0.5rem; }
+.skills-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+}
 
 .skills-label {
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    color: #475569;
-    letter-spacing: 0.1em;
+    color: #8a8a93;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    margin-bottom: 0.45rem;
 }
 
-.skills-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.skills-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+}
 
 .skill-tag {
     background: rgba(229, 70, 70, 0.1);
-    border: 1px solid rgba(229, 70, 70, 0.22);
-    color: #f88181;
-    font-size: 0.72rem;
+    border: 1px solid rgba(229, 70, 70, 0.25);
+    color: #f9a3a3;
+    font-size: 0.85rem;
     font-weight: 500;
     border-radius: 999px;
-    padding: 0.22rem 0.72rem;
+    padding: 0.38rem 1rem;
     cursor: default;
     transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.18s;
 }
@@ -507,8 +503,11 @@ h1 span {
 }
 
 .projetos-titulo {
-    font-size: 2rem;
-    color: var(--claro);
+    font-size: var(--fs-h2);
+    font-weight: 800;
+    color: #f4f4f8;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
     text-align: center;
     margin-bottom: 2rem;
 }
@@ -521,15 +520,15 @@ h1 span {
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 999px;
-    padding: 5px;
-    gap: 2px;
+    padding: 6px;
+    gap: 4px;
 }
 
 .pill-indicator {
     position: absolute;
-    top: 5px;
+    top: 6px;
     left: 0;
-    height: calc(100% - 10px);
+    height: calc(100% - 12px);
     background: linear-gradient(135deg, var(--secundaria), var(--primaria));
     border-radius: 999px;
     pointer-events: none;
@@ -544,11 +543,11 @@ h1 span {
     background: none;
     border: none;
     color: rgba(240, 226, 226, 0.55);
-    padding: 0.45rem 1.3rem;
+    padding: 0.65rem 1.7rem;
     border-radius: 999px;
     cursor: pointer;
-    font-size: 0.82rem;
-    font-weight: 500;
+    font-size: 0.95rem;
+    font-weight: 600;
     transition: color 0.2s;
     white-space: nowrap;
     font-family: inherit;
@@ -678,15 +677,16 @@ h1 span {
     box-shadow: 0 8px 24px rgba(229, 70, 70, 0.18);
 }
 
+/* CORRIGIDO: a caixa não tem proporção fixa; a imagem define a altura
+   e aparece inteira, sem corte. */
 .proj-img-wrap {
-    aspect-ratio: 16 / 10;
     overflow: hidden;
+    background: rgba(42, 15, 15, 0.6);
 }
 
 .proj-img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
     display: block;
     transition: transform 0.4s ease;
 }
@@ -821,23 +821,35 @@ h1 span {
     color: #694747;
 }
 
-.cert-link {
-    margin-top: 0.7rem;
+.cert-btn {
+    margin-top: 0.9rem;
     width: fit-content;
-    background: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.65rem 1.3rem;
     border: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-    padding: 0 0 2px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--secundaria), var(--primaria));
     color: #fff;
-    font-size: 0.85rem;
+    font-size: 0.88rem;
+    font-weight: 600;
     font-family: inherit;
     cursor: pointer;
-    transition: color 0.2s, border-color 0.2s;
+    box-shadow: 0 3px 12px rgba(202, 40, 81, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
 }
 
-.cert-link:hover {
-    color: #f88181;
-    border-color: #f88181;
+.cert-btn i { font-size: 1.05rem; }
+
+.cert-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(202, 40, 81, 0.45);
+}
+
+.cert-btn:active {
+    transform: translateY(0);
+    opacity: 0.9;
 }
 
 /* ─── MODAL DE PROJETO ───
@@ -924,21 +936,21 @@ h1 span {
     transform: rotate(90deg);
 }
 
-/* imagem grande no topo */
+/* imagem grande no topo
+   CORRIGIDO: sem proporção fixa; a imagem aparece inteira, sem corte. */
 
 .modal-img-wrap {
     position: relative;
     flex-shrink: 0;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    min-height: 160px;
     overflow: hidden;
     background: rgba(42, 15, 15, 0.6);
 }
 
 .modal-img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
     display: block;
     transform: scale(1.04);
     transition: transform 0.8s ease, opacity 0.3s ease;
@@ -1015,7 +1027,7 @@ h1 span {
 .modal-date i { color: var(--secundaria); }
 
 .modal-title {
-    font-size: 1.9rem;
+    font-size: 1.6rem;
     font-weight: 800;
     color: var(--claro);
     line-height: 1.15;
@@ -1207,8 +1219,11 @@ h1 span {
 }
 
 .contatos-titulo {
-    font-size: 2.2rem;
-    color: var(--claro);
+    font-size: var(--fs-h2);
+    font-weight: 800;
+    color: #f4f4f8;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
     text-align: center;
     margin-bottom: 0.6rem;
 }
@@ -1398,8 +1413,8 @@ h1 span {
 
 .reveal {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.35s cubic-bezier(.4,0,.2,1), transform 0.35s cubic-bezier(.4,0,.2,1);
+    transform: translateY(28px);
+    transition: opacity 0.55s cubic-bezier(.4,0,.2,1), transform 0.55s cubic-bezier(.4,0,.2,1);
     will-change: opacity, transform;
 }
 
@@ -1418,6 +1433,17 @@ h1 span {
 .reveal--delay-3 { transition-delay: 0.15s; }
 .reveal--delay-4 { transition-delay: 0.20s; }
 .reveal--delay-5 { transition-delay: 0.25s; }
+
+/* quem prefere menos movimento no sistema vê tudo já visível */
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .card-entry,
+    #inicio .hero-anim {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
 
 /* ─── ENTRADA DOS CARDS ─── */
 
@@ -1491,7 +1517,7 @@ h1 span {
 @media (min-width: 1440px) {
     .cabecalho-inner { max-width: 1200px; }
     .contato-grid    { max-width: 1000px; }
-    .sobre-grid      { max-width: 900px; }
+    .sobre-grid      { max-width: 1200px; }
 }
 
 /* ─── TABLET (≤900px) ─── */
@@ -1522,8 +1548,9 @@ h1 span {
         width: 36%;
     }
 
-    h1 {
-        font-size: clamp(2rem, 6.4vw, 2.8rem);
+    :root {
+        --fs-h1: clamp(1.9rem, 5.6vw, 2.4rem);
+        --fs-h2: clamp(1.6rem, 4.6vw, 2rem);
     }
 
     .hero-label {
@@ -1535,28 +1562,19 @@ h1 span {
     }
 
     .sobre {
-        padding: 4.5rem 1.5rem;
-    }
-
-    .sobre-titulo {
-        font-size: 1.9rem;
+        padding: 4.5rem 1.5rem 4rem;
     }
 
     .sobre-grid {
-        max-width: 640px;
-        gap: 1.25rem;
+        gap: 2rem;
     }
 
-    .sobre-esquerda {
-        width: 38%;
+    .sobre-paragrafo {
+        font-size: 0.95rem;
     }
 
     .projetos {
         padding: 4.5rem 1.5rem;
-    }
-
-    .projetos-titulo {
-        font-size: 1.8rem;
     }
 
     .proj-card { width: calc(50% - 0.55rem); }
@@ -1567,7 +1585,7 @@ h1 span {
     }
 
     .modal-title {
-        font-size: 1.6rem;
+        font-size: 1.4rem;
     }
 
     .contato {
@@ -1637,8 +1655,12 @@ h1 span {
         font-size: 0.66rem;
     }
 
+    :root {
+        --fs-h1: clamp(1.15rem, 6.4vw, 1.5rem);
+        --fs-h2: clamp(1.4rem, 6.6vw, 1.7rem);
+    }
+
     h1 {
-        font-size: clamp(1.15rem, 6.4vw, 1.5rem);
         line-height: 1.12;
     }
 
@@ -1679,86 +1701,80 @@ h1 span {
     /* ── SOBRE MIM ── */
 
     .sobre {
-        padding: 3rem 0.9rem;
-    }
-
-    .sobre-label {
-        font-size: 0.62rem;
-    }
-
-    .sobre-titulo {
-        font-size: 1.25rem;
-        margin-bottom: 1.5rem;
+        padding: 3.5rem 1rem 3.5rem;
     }
 
     .sobre-grid {
-        flex-direction: row;
-        gap: 0.7rem;
-        max-width: 100%;
+        flex-direction: column;
         align-items: stretch;
+        gap: 1.5rem;
     }
 
     .sobre-esquerda {
-        width: 30%;
-        gap: 0.45rem;
+        width: 100%;
+        max-width: none;
+        aspect-ratio: auto;
     }
 
-    .status-badge {
-        font-size: 0.52rem;
-        padding: 0.28rem 0.5rem;
-        gap: 4px;
-        white-space: normal;
-        text-align: center;
-        line-height: 1.2;
+    .sobre-esquerda:empty {
+        display: none;
     }
 
-    .dot-status {
-        width: 5px;
-        height: 5px;
+    .sobre-label {
+        font-size: 0.7rem;
+        letter-spacing: 0.22em;
+        margin-bottom: 0.8rem;
+    }
+
+    .sobre-titulo {
+        margin-bottom: 1.2rem;
     }
 
     .info-pills {
-        gap: 0.35rem;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
     }
 
+    .status-badge,
     .pill {
-        padding: 0.35rem 0.45rem;
-        font-size: 0.56rem;
-        gap: 5px;
-        border-radius: 8px;
+        padding: 0.38rem 0.75rem;
+        font-size: 0.68rem;
+        gap: 6px;
+    }
+
+    .dot-status {
+        width: 7px;
+        height: 7px;
+        box-shadow: 0 0 0 3px rgba(255, 103, 102, 0.18);
     }
 
     .pill-icon {
-        font-size: 11px;
+        font-size: 0.95rem;
     }
 
-    .sobre-direita {
-        width: 70%;
-        gap: 0.65rem;
-    }
-
-    .sobre-card {
-        padding: 0.75rem 0.8rem;
-        border-radius: 10px;
+    .sobre-divisor {
+        width: 70px;
+        margin-bottom: 2rem;
     }
 
     .sobre-paragrafo {
-        font-size: 0.62rem;
-        line-height: 1.55;
+        font-size: 0.82rem;
+        line-height: 1.75;
+        margin-bottom: 2rem;
     }
+
+    .skills-wrap { gap: 0.8rem; }
 
     .skills-label {
-        font-size: 0.5rem;
-        margin-bottom: 0.3rem;
+        font-size: 0.58rem;
+        letter-spacing: 0.18em;
     }
 
-    .skills-row {
-        gap: 0.3rem;
-    }
+    .skills-row { gap: 0.5rem; }
 
     .skill-tag {
-        font-size: 0.54rem;
-        padding: 0.16rem 0.5rem;
+        font-size: 0.7rem;
+        padding: 0.3rem 0.8rem;
     }
 
     /* ── PORTFÓLIO ── */
@@ -1768,7 +1784,7 @@ h1 span {
     }
 
     .projetos-titulo {
-        font-size: 1.55rem;
+        margin-bottom: 1.5rem;
     }
 
     .pill-nav-inner {
@@ -1778,8 +1794,8 @@ h1 span {
 
     .pill-btn {
         flex: 1;
-        padding: 0.45rem 0.5rem;
-        font-size: 0.72rem;
+        padding: 0.55rem 0.5rem;
+        font-size: 0.8rem;
         text-align: center;
     }
 
@@ -1792,7 +1808,6 @@ h1 span {
         min-width: 0;
     }
 
-    .proj-img-wrap { aspect-ratio: 16 / 9; }
     .proj-body { padding: 0.9rem 1rem 1rem; }
     .proj-titulo { font-size: 1rem; }
     .proj-desc { font-size: 0.82rem; }
@@ -1824,10 +1839,6 @@ h1 span {
         max-width: 100%;
         max-height: 88vh;
         border-radius: 18px;
-    }
-
-    .modal-img-wrap {
-        aspect-ratio: 16 / 10;
     }
 
     .modal-close {
@@ -1893,7 +1904,6 @@ h1 span {
     }
 
     .contatos-titulo {
-        font-size: 1.25rem;
         margin-bottom: 0.4rem;
     }
 
@@ -1992,8 +2002,8 @@ h1 span {
         width: 84px;
     }
 
-    h1 {
-        font-size: clamp(1rem, 6vw, 1.2rem);
+    :root {
+        --fs-h1: clamp(1rem, 6vw, 1.2rem);
     }
 
     .hero-label {
@@ -2013,31 +2023,19 @@ h1 span {
         padding: 0.28rem 0.45rem;
     }
 
-    .sobre-esquerda {
-        width: 32%;
-    }
-
-    .sobre-direita {
-        width: 68%;
-    }
-
-    .status-badge {
-        font-size: 0.48rem;
-        padding: 0.24rem 0.4rem;
-    }
-
+    .status-badge,
     .pill {
-        font-size: 0.5rem;
-        padding: 0.3rem 0.4rem;
+        font-size: 0.62rem;
+        padding: 0.34rem 0.6rem;
     }
 
     .sobre-paragrafo {
-        font-size: 0.56rem;
+        font-size: 0.76rem;
     }
 
     .skill-tag {
-        font-size: 0.48rem;
-        padding: 0.14rem 0.4rem;
+        font-size: 0.64rem;
+        padding: 0.26rem 0.7rem;
     }
 
     .skill-card {
@@ -2054,8 +2052,8 @@ h1 span {
     }
 
     .pill-btn {
-        font-size: 0.64rem;
-        padding: 0.4rem 0.35rem;
+        font-size: 0.72rem;
+        padding: 0.5rem 0.3rem;
     }
 
     .modal-title {

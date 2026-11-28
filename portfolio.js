@@ -61,7 +61,7 @@
         listaP.appendChild(card);
     });
 
-    /* ── CERTIFICADOS (só informações; imagem abre ao clicar) ── */
+    /* ── CERTIFICADOS (só informações; imagem abre ao clicar no botão) ── */
     const listaC = document.getElementById('lista-certificados');
     CERTIFICADOS.forEach(c => {
         const card = h('article', 'cert-card card-entry');
@@ -74,8 +74,10 @@
         if (c.data) card.appendChild(h('p', 'cert-data', c.data));
 
         if (c.link || c.imagem) {
-            const btn = h('button', 'cert-link', 'Ver certificado');
+            const btn = h('button', 'cert-btn');
             btn.type = 'button';
+            btn.appendChild(h('i', 'ti ' + (c.link ? 'ti-external-link' : 'ti-eye')));
+            btn.appendChild(document.createTextNode('Ver certificado'));
             btn.addEventListener('click', () => {
                 if (c.link) window.open(c.link, '_blank', 'noopener');
                 else openCert({ name: c.titulo, img: c.imagem });
